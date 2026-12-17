@@ -1,0 +1,165 @@
+/* ============================================
+   导航下拉 — 来自 Navbar.astro / DropdownMenu.astro
+   桌面端共享下拉面板（悬停跟随滑动） + Logo 悬停下拉
+   ============================================ */
+
+.dropdown-container {
+	position: relative;
+	z-index: 10;
+}
+
+.dropdown-container > a,
+.dropdown-container > button {
+	border: 1.5px solid transparent;
+	border-radius: 9999px;
+	transition: border-color 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+	background-color: transparent !important;
+}
+
+.dropdown-container > a::before,
+.dropdown-container > button::before,
+.dropdown-container:hover > a::before,
+.dropdown-container:hover > button::before,
+.dropdown-container:focus-within > a::before,
+.dropdown-container:focus-within > button::before {
+	background-color: transparent !important;
+	scale: 0.85;
+}
+
+.dropdown-container:hover > a,
+.dropdown-container:hover > button,
+.dropdown-container:focus-within > a,
+.dropdown-container:focus-within > button {
+	border-color: transparent;
+	background-color: transparent !important;
+}
+
+:root.dark .dropdown-container:hover > a,
+:root.dark .dropdown-container:hover > button,
+:root.dark .dropdown-container:focus-within > a,
+:root.dark .dropdown-container:focus-within > button {
+	border-color: transparent;
+}
+
+.dropdown-container.nav-item-active > a,
+.dropdown-container.nav-item-active > button {
+	border-color: transparent;
+}
+
+:root.dark .dropdown-container.nav-item-active > a,
+:root.dark .dropdown-container.nav-item-active > button {
+	border-color: transparent;
+}
+
+/* 一级导航图标常驻显示，与移动端抽屉 / 悬浮坞保持一致 */
+.navbar-trigger-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-right: 0.375rem;
+}
+
+.navbar-trigger-icon svg {
+	width: 0.95rem;
+	height: 0.95rem;
+}
+
+/* 钉住态（键盘打开）与悬停一致，箭头翻转 */
+.dropdown-container:hover .dropdown-arrow,
+.dropdown-container:focus-within .dropdown-arrow,
+.dropdown-container.dropdown-open .dropdown-arrow {
+	rotate: 180deg;
+}
+
+/* 禁用 dropdown item 的 expand-animation 背景，悬停高亮由灰色背景接管 */
+.dropdown-content .dropdown-item::before,
+.dropdown-content .dropdown-item:hover::before,
+.dropdown-content .dropdown-item:active::before {
+	background-color: transparent !important;
+}
+
+.dropdown-content .dropdown-item:active {
+	background-color: color-mix(in oklch, var(--deep-text) 12%, transparent);
+}
+
+/* action 按钮：禁用 expand-animation 背景 */
+.action-item::before,
+.action-item:hover::before,
+.action-item:active::before {
+	background-color: transparent !important;
+}
+
+@media (max-width: 768px) {
+	.dropdown-container {
+		display: none;
+	}
+}
+
+
+
+/* --------------------------------------------------------------------------
+   每项自带的下拉面板
+   展开：hover / focus-within / .dropdown-open，带 160ms 淡入下滑；
+   收起：瞬时消失（transition: none），避免"点完还停一下"的粘滞感。
+   -------------------------------------------------------------------------- */
+
+/* 选择器多带一层 .dropdown-container，压过 main.css 里遗留的
+   「.dropdown-menu { transition-all }」和同名的 focus-within 规则 */
+.dropdown-container > .dropdown-menu {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 60;
+	min-width: 12rem;
+	padding-top: 0.75rem;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateY(-8px);
+	/* 收起：立即消失，不做淡出 —— 淡出会被读成"点完还在那儿停一下" */
+	transition: none;
+}
+
+.dropdown-container:hover > .dropdown-menu,
+.dropdown-container:focus-within > .dropdown-menu,
+.dropdown-container.dropdown-open > .dropdown-menu {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: translateY(0);
+	/* 只有展开带一小段淡入下滑 */
+	transition:
+		opacity 160ms ease-out,
+		transform 160ms ease-out;
+}
+
+.dropdown-content {
+	box-sizing: border-box;
+	padding: 0.4rem;
+	border: 1.5px solid var(--deep-text);
+	border-radius: 0.75rem;
+	background: var(--float-panel-bg);
+	color: var(--deep-text);
+	box-shadow: 0 12px 28px -18px rgb(0 0 0 / 45%);
+}
+
+/* 展开中的导航项要压过后面的同级项，否则面板会被后续 item 盖住 */
+.dropdown-container:hover,
+.dropdown-container.dropdown-open {
+	z-index: 40;
+}
+
+/* 箭头翻转：悬停 / 点击展开时都转 */
+.dropdown-container:hover .dropdown-arrow,
+.dropdown-container:focus-within .dropdown-arrow,
+.dropdown-container.dropdown-open .dropdown-arrow {
+	rotate: 180deg;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+	.dropdown-menu {
+		transition-duration: 0.01ms;
+	}
+}
+

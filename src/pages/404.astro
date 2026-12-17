@@ -1,0 +1,96 @@
+---
+import Icon from "@components/common/Icon.astro";
+import { NOT_FOUND_ENTRY, notFoundStory } from "@/data/notFoundStory";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { url } from "@/utils/url-utils";
+import "@/styles/pages/404.css";
+
+const entry = notFoundStory[NOT_FOUND_ENTRY];
+---
+
+<MainGridLayout title={i18n(I18nKey.notFound)} description={i18n(I18nKey.notFoundDescription)} hasOwnH1={true}>
+	<meta slot="head" name="robots" content="noindex, nofollow" />
+
+	<section class="page-404" data-not-found-scene>
+		<div class="page-404__visual" aria-hidden="true" data-pagefind-ignore>
+			<canvas class="page-404__stairs" data-not-found-stairs></canvas>
+
+			<div class="page-404__glyph-layer" data-not-found-glyph-layer></div>
+			<span class="page-404__static-code">404</span>
+		</div>
+
+		<div class="page-404__content">
+			<h1 class="page-404__title">{i18n(I18nKey.notFoundTitle)}</h1>
+
+			<div
+				class="page-404__story"
+				data-not-found-story
+				aria-live="polite"
+			>
+				<p
+					class="page-404__speaker"
+					data-story-speaker
+					hidden={!entry.speaker}
+				>
+					{entry.speaker ?? ""}
+				</p>
+				<p class="page-404__line" data-story-text>{entry.text}</p>
+
+				<div class="page-404__choices" data-story-choices>
+					{entry.choices.map((choice) =>
+						choice.href ? (
+							<a class="page-404__choice" href={url(choice.href)}>
+								{choice.label}
+							</a>
+						) : (
+							<button
+								type="button"
+								class="page-404__choice"
+								data-story-next={choice.next}
+							>
+								{choice.label}
+							</button>
+						),
+					)}
+				</div>
+			</div>
+
+			<a class="page-404__skip" href={url("/")}>
+				{i18n(I18nKey.backToHome)}
+				<Icon name="material-symbols:arrow-forward-rounded" class="page-404__skip-icon" />
+			</a>
+		</div>
+	</section>
+</MainGridLayout>
+
+<script>
+	import { initNotFoundStory } from "@/utils/not-found-story";
+	import { mountNotFoundScene } from "@/utils/not-found-scene";
+	import { definePageIsland } from "@/utils/swup-lifecycle";
+
+	let cleanupScene: (() => void) | null = null;
+	let cleanupStory: (() => void) | null = null;
+
+	function teardown() {
+		cleanupScene?.();
+		cleanupScene = null;
+		cleanupStory?.();
+		cleanupStory = null;
+	}
+
+	definePageIsland({
+		name: "not-found-scene",
+		mount: () => {
+			teardown();
+
+			const root = document.querySelector<HTMLElement>("[data-not-found-scene]");
+			if (!root) return;
+
+			cleanupScene = mountNotFoundScene(root);
+			cleanupStory = initNotFoundStory();
+		},
+		unmount: teardown,
+	});
+</script>

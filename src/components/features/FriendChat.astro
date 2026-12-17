@@ -1,0 +1,98 @@
+---
+import Icon from "@components/common/Icon.astro";
+import { friendsPageConfig } from "@/config";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+
+const site = friendsPageConfig.siteInfo;
+const notes = friendsPageConfig.notes;
+
+const siteInfoRows = site
+	? [
+			{ label: i18n(I18nKey.siteNameLabel), value: site.name },
+			{ label: i18n(I18nKey.siteDescLabel), value: site.desc },
+			{ label: i18n(I18nKey.siteUrlLabel), value: site.url },
+			{ label: i18n(I18nKey.siteAvatarLabel), value: site.avatar },
+		].filter((row) => Boolean(row.value))
+	: [];
+---
+
+<section class="friend-chat">
+
+  <!-- 规则与复制区 -->
+  <div class="friend-apply">
+    <!-- 左：注意事项（纯背景无边框） -->
+    {notes && notes.length > 0 && (
+      <div class="friend-apply__notes">
+        <h3 class="friend-apply__notes-title">
+          <Icon name="material-symbols:info-outline-rounded" class="friend-apply__notes-icon" />
+          {i18n(I18nKey.friendNotesTitle)}
+        </h3>
+        <ul class="friend-apply__note-list">
+          {notes.map((item) => (
+            <li class="friend-apply__note">
+              <span class="friend-apply__note-dot" aria-hidden="true"></span>
+              <p><strong>{item.title}</strong>：{item.content}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <!-- 右：本站信息（用于复制） -->
+    {site && siteInfoRows.length > 0 && (
+      <div class="friend-apply__site">
+        <h3 class="friend-apply__site-title">
+          <Icon name="material-symbols:content-copy-outline-rounded" class="friend-apply__site-icon" />
+          {i18n(I18nKey.friendSiteInfo)}
+        </h3>
+        <div class="friend-apply__rows">
+          {siteInfoRows.map((row) => (
+            <div class="friend-apply__row">
+              <div class="friend-apply__row-text">
+                <span class="friend-apply__row-label">{row.label}</span>
+                <span class="friend-apply__row-value" title={row.value}>{row.value}</span>
+              </div>
+              <button
+                type="button"
+                class="friend-apply__copy"
+                data-copy-text={row.value}
+                aria-label={`${i18n(I18nKey.copyPrefix)}${row.label}`}
+              >
+                <Icon name="material-symbols:content-copy-outline-rounded" class="friend-apply__copy-icon" />
+                <Icon name="material-symbols:check-rounded" class="friend-apply__check-icon" />
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  import { definePageIsland } from "@/utils/swup-lifecycle";
+
+
+  // 复制按钮：点击后图标切换为对勾 1.5s
+  function initFriendCopy(): void {
+    document
+      .querySelectorAll<HTMLElement>(".friend-apply__copy[data-copy-text]")
+      .forEach((btn) => {
+        if (btn.dataset.copyBound === "true") return;
+        btn.dataset.copyBound = "true";
+        btn.addEventListener("click", () => {
+          void navigator.clipboard.writeText(btn.dataset.copyText ?? "");
+          btn.classList.add("is-copied");
+          setTimeout(() => btn.classList.remove("is-copied"), 1500);
+        });
+      });
+  }
+
+  function initAll(): void {
+    initFriendCopy();
+  }
+
+  // 只存在于 /friends/，随容器进出；初始化本身靠 dataset 标记保持幂等
+  definePageIsland({ name: "friend-chat", mount: initAll });
+</script>

@@ -1,0 +1,48 @@
+---
+interface Milestone {
+	date: string;
+	title: string;
+	desc: string;
+	tag?: string;
+}
+
+/* 站点时间线：新增节点直接往数组头部追加即可 */
+const milestones: Milestone[] = [
+	{
+		date: "2026.05",
+		title: "小站开张",
+		desc: "从一份开源主题 fork 回来，把标题、头像和域名换成自己的，站点正式上线。",
+		tag: "起点",
+	},
+	{
+		date: "2026.10",
+		title: "推倒重来",
+		desc: "删掉模板里用不上的功能和示例内容，只留下自己真正想写的东西。",
+	},
+];
+---
+
+<section class="about-timeline" aria-label="站点更新时间线">
+	<ol class="about-timeline__list">
+		{milestones.map((milestone, index) => (
+			<li
+				class="about-timeline__item"
+				style={`--i: ${index};`}
+			>
+				<span class="about-timeline__date">{milestone.date}</span>
+				<span class="about-timeline__rail" aria-hidden="true">
+					<span class="about-timeline__dot"></span>
+				</span>
+				<div class="about-timeline__card">
+					<div class="about-timeline__card-head">
+						<span class="about-timeline__title">{milestone.title}</span>
+						{milestone.tag && (
+							<span class="about-timeline__tag">{milestone.tag}</span>
+						)}
+					</div>
+					<p class="about-timeline__desc">{milestone.desc}</p>
+				</div>
+			</li>
+		))}
+	</ol>
+</section>

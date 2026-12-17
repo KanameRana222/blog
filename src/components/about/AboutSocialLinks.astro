@@ -1,0 +1,57 @@
+---
+import Icon from "@components/common/Icon.astro";
+
+// href 暂时沿用模板里原有的地址，替换成自己的账号时只改这一处
+const socialLinks = [
+	{
+		platform: "GitHub",
+		handle: "KanameRana222",
+		note: "博客与折腾的代码",
+		href: "https://github.com/KanameRana222",
+		icon: "fa7-brands:github",
+		brand: "github",
+	},
+	{
+		platform: "B站",
+		handle: "要不要乐奈-",
+		note: "追番、看 Live，偶尔发点碎碎念",
+		href: "https://space.bilibili.com/3493082876086571",
+		icon: "fa7-brands:bilibili",
+		brand: "bilibili",
+	},
+	{
+		platform: "QQ群",
+		handle: "加入群聊",
+		note: "游戏聊番，随时欢迎",
+		href: "https://qm.qq.com/q/ZeVMCTKFaI",
+		icon: "fa7-brands:qq",
+		brand: "qq",
+	},
+];
+---
+
+<section class="about-social-links" aria-label="站长社交账号">
+	{socialLinks.map((link) => (
+		<a
+			class={`about-social-links__item about-social-links__item--${link.brand} no-styling`}
+			href={link.href}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label={`${link.platform}：${link.handle}`}
+		>
+			<span class="about-social-links__icon" aria-hidden="true">
+				<Icon name={link.icon} />
+			</span>
+			<span class="about-social-links__content">
+				<span class="about-social-links__platform">{link.platform}</span>
+				<span class="about-social-links__handle">{link.handle}</span>
+				<span class="about-social-links__note">{link.note}</span>
+			</span>
+			<Icon
+				name="material-symbols:arrow-outward-rounded"
+				class="about-social-links__arrow"
+				aria-hidden="true"
+			/>
+		</a>
+	))}
+</section>

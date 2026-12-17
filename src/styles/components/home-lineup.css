@@ -1,0 +1,277 @@
+/* ============================================
+   首页五图拼屏（HomeLineup）
+   移植上游 portfolio-shutter：5 列等宽面板，整段被 ScrollTrigger pin 住，
+   滚动推进时间轴，5 张图从上/下交替飞入，归位后放行。
+   默认样式 = 最终态（JS 没跑时也能看到五图并排）。
+   ============================================ */
+
+.home-lineup {
+	position: relative;
+	isolation: isolate;
+	width: 100vw;
+	height: 100svh;
+	min-height: 34rem;
+	margin-inline: calc(50% - 50vw);
+	overflow: hidden;
+	background: var(--page-bg);
+	color: var(--deep-text);
+}
+
+.home-lineup__rail {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	min-height: 100%;
+	overflow: hidden;
+}
+
+/* ── 五块竖图：样式取自上游 portfolio-shutter ── */
+
+.home-lineup__panel {
+	--panel-padding: clamp(0.75rem, 1.2vw, 1.25rem);
+	--panel-label-size: clamp(0.58rem, 0.68vw, 0.78rem);
+	--panel-title-size: clamp(1.6rem, calc(1.6vw + 1vh), 3.2rem);
+	--panel-desc-size: clamp(0.74rem, calc(0.62vw + 0.38vh), 1.05rem);
+	position: relative;
+	box-sizing: border-box;
+	min-width: 0;
+	height: 100%;
+	min-height: 100%;
+	overflow: hidden;
+	border: none;
+	background: transparent;
+	pointer-events: auto;
+	will-change: transform, opacity;
+}
+
+.home-lineup__panel-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center bottom;
+	user-select: none;
+	-webkit-user-drag: none;
+	will-change: transform, opacity;
+}
+
+/* 文案层：整块覆盖，内部 ::before 用同图做灰度带，
+   只保留标题条那一条是有颜色的（clip 变量由控制器按标题条位置写入） */
+.home-lineup__panel-copy {
+	--title-bar-clip-top: 0px;
+	--title-bar-clip-bottom: 0px;
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	color: oklch(1 0 0);
+	pointer-events: none;
+	will-change: transform, opacity;
+}
+
+.home-lineup__panel-copy::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: var(--panel-image);
+	background-size: cover;
+	background-position: center bottom;
+	filter: grayscale(100%);
+	clip-path: inset(
+		var(--title-bar-clip-top) 0 var(--title-bar-clip-bottom) 0
+	);
+	pointer-events: none;
+}
+
+.home-lineup__panel-title-bar {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 16%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 0.2em;
+	height: auto;
+	padding: var(--panel-padding);
+	overflow: hidden;
+	box-shadow:
+		0 -8px 24px rgb(0 0 0 / 45%),
+		0 8px 24px rgb(0 0 0 / 45%);
+}
+
+/* 偶数块文案压低一档，错落感与上游一致 */
+.home-lineup__panel:nth-child(even) .home-lineup__panel-title-bar {
+	bottom: 8%;
+}
+
+.home-lineup__panel-label {
+	font-size: var(--panel-label-size);
+	font-weight: 900;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: oklch(1 0 0);
+}
+
+.home-lineup__panel-title-bar strong {
+	font-size: var(--panel-title-size);
+	font-weight: 950;
+	line-height: 1.05;
+	letter-spacing: 0.04em;
+	color: oklch(1 0 0);
+	text-shadow:
+		0 2px 0 oklch(0 0 0),
+		0 0 18px rgb(0 0 0 / 56%);
+}
+
+.home-lineup__panel-description {
+	max-width: 100%;
+	font-size: var(--panel-desc-size);
+	font-weight: 850;
+	line-height: 1.35;
+	letter-spacing: 0.02em;
+	text-align: left;
+	text-wrap: balance;
+	color: rgb(255 255 255 / 95%);
+	text-shadow:
+		0 1px 0 oklch(0 0 0),
+		0 0 12px rgb(0 0 0 / 56%);
+}
+
+@media (max-width: 1024px) {
+	.home-lineup__panel {
+		--panel-padding: clamp(0.6rem, 1vw, 0.9rem);
+	}
+}
+
+
+/* ── 幕间（Interlude）：五图归位后插入的三层 ──
+   前景 b-1 + 左右两条 4:1 长图 b-2/b-3 + 左右大字。
+   默认全部不可见；长条初始推到屏幕外，确保没有 JS 时也不会露出来。 */
+
+.home-lineup__interlude {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	overflow: hidden;
+	pointer-events: none;
+	isolation: isolate;
+}
+
+.home-lineup__interlude-bg {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: oklch(0 0 0);
+	opacity: 0;
+	will-change: opacity;
+}
+
+.home-lineup__interlude-strips {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 4svh;
+	overflow: hidden;
+	/* 没有 JS 时整组不出现；控制器接管后设回 visible */
+	visibility: hidden;
+}
+
+.home-lineup__interlude-strip {
+	display: block;
+	width: 100%;
+	height: 44svh;
+	object-fit: cover;
+	object-position: center;
+	user-select: none;
+	-webkit-user-drag: none;
+	will-change: transform;
+}
+
+.home-lineup__interlude-copy {
+	position: absolute;
+	inset: 0;
+	z-index: 7;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 clamp(1.5rem, 6vw, 5rem);
+	pointer-events: none;
+}
+
+.home-lineup__interlude-copy-text {
+	font-size: clamp(4.5rem, 13vw, 11rem);
+	font-weight: 950;
+	line-height: 1;
+	letter-spacing: 0.06em;
+	color: oklch(1 0 0);
+	text-shadow:
+		0 0 0 oklch(0 0 0),
+		0 -2px 0 oklch(0 0 0),
+		0 2px 0 oklch(0 0 0),
+		-2px 0 0 oklch(0 0 0),
+		2px 0 0 oklch(0 0 0),
+		0 0 28px rgb(0 0 0 / 90%);
+	opacity: 0;
+	will-change: opacity;
+}
+
+.home-lineup__interlude-fg {
+	position: absolute;
+	left: 46%;
+	z-index: 4;
+	width: auto;
+	max-width: 100%;
+	height: 100svh;
+	object-fit: contain;
+	object-position: center bottom;
+	transform: translateX(-50%);
+	opacity: 0;
+	user-select: none;
+	-webkit-user-drag: none;
+	will-change: transform, opacity;
+}
+
+/* 收尾：幕间散场后，影像层 act2 背景图从黑场里铺上来，
+   与下一层 HomeBlinds 的同一张图无缝衔接。
+   压在幕间之上（z 3），默认隐藏，由控制器在结尾淡入 */
+.home-lineup__backdrop {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	overflow: hidden;
+	pointer-events: none;
+	opacity: 0;
+	will-change: opacity;
+}
+
+.home-lineup__backdrop-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	user-select: none;
+}
+
+/* 移动端整段不显示（与首页其它桌面层一致） */
+@media (max-width: 768px) {
+	.home-lineup {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.home-lineup__panel,
+	.home-lineup__panel-image,
+	.home-lineup__interlude-strip,
+	.home-lineup__interlude-fg {
+		will-change: auto;
+	}
+}

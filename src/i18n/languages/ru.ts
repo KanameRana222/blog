@@ -1,0 +1,493 @@
+import Key from "../i18nKey";
+import type { Translation } from "../translation";
+
+export const ru: Translation = {
+	[Key.home]: "Главная",
+	[Key.about]: "О нас",
+	[Key.archive]: "Архив",
+	[Key.archiveTime]: "По дате",
+	[Key.archiveFilter]: "Фильтр",
+	[Key.archiveExpandAll]: "Развернуть всё",
+	[Key.archiveCollapseAll]: "Свернуть всё",
+	[Key.siteStatsDaysAgo]: "{days} д. назад",
+	[Key.siteStatsUpdatedSentence]: "Обновлено {updated}",
+	[Key.siteStatsWordsSentence]: "Написано {words} слов",
+	[Key.mobileStatsTotalWords]: "Всего слов",
+	[Key.mobileStatsPostsDetail]:
+		"Категорий: {categories} · Тегов: {tags} · {words} слов",
+	[Key.mobileStatsWordsDetail]: "{posts} статей · в среднем {avg} слов",
+	[Key.mobileStatsSourceDetail]: "Источник: {source} · накоплено с запуска",
+	[Key.archiveStatsTotalPosts]: "Все публикации",
+	[Key.archiveStatsMonthPosts]: "Публикации за месяц",
+	[Key.archiveStatsWritingSpan]: "Период публикаций (дни)",
+	[Key.archiveStatsEvaluationAhead]:
+		"Темп публикаций заметно опережает план. Осталось {remaining} публикаций и {months} месяцев — около {pace} публикаций в месяц достаточно для уверенного выполнения цели.",
+	[Key.archiveStatsEvaluationOnTrack]:
+		"Темп публикаций соответствует плану. Осталось {remaining} публикаций и {months} месяцев; сохраняйте темп около {pace} публикаций в месяц.",
+	[Key.archiveStatsEvaluationBehind]:
+		"Темп публикаций пока отстаёт от плана. Для оставшихся {remaining} публикаций за {months} месяцев потребуется около {pace} публикаций в месяц.",
+	[Key.archiveStatsEvaluationComplete]:
+		"Годовая цель выполнена. Теперь можно сосредоточиться на качестве материалов, сериях и долгосрочной ценности.",
+	[Key.archiveStatsCategoryPosts]: "Публикации в категории",
+	[Key.archiveStatsTagPosts]: "Публикации с тегом",
+	[Key.archiveStatsProgress]: "Годовой прогресс",
+	[Key.archiveStatsUnavailable]: "--",
+	[Key.archiveStatsGoal]: "Годовая цель",
+	[Key.search]: "Поиск",
+	[Key.searchNoResults]: "Результаты не найдены.",
+	[Key.searchTypeSomething]: "Введите ключевое слово для поиска...",
+	[Key.searchLoading]: "Поиск...",
+	[Key.all]: "Все",
+
+	[Key.tags]: "Теги",
+	[Key.categories]: "Категории",
+	[Key.postList]: "Документы",
+	[Key.tableOfContents]: "Содержание",
+	[Key.readingProgress]: "Прогресс чтения",
+	[Key.tocEmpty]: "На этой странице нет оглавления",
+	[Key.tocAccordionAuto]: "Автосворачивание",
+	[Key.tocExpandAll]: "Развернуть все",
+	[Key.tocCollapseAll]: "Свернуть все",
+	[Key.tocMindMap]: "Интеллект-карта",
+	[Key.tocMindMapZoomIn]: "Увеличить",
+	[Key.tocMindMapZoomOut]: "Уменьшить",
+	[Key.tocMindMapReset]: "Сбросить масштаб",
+	[Key.tocMindMapFullscreen]: "Во весь экран",
+	[Key.music]: "Музыка",
+	[Key.musicNoPlaying]: "Ничего не воспроизводится",
+	[Key.musicLyrics]: "Текст песни",
+	[Key.musicVolume]: "Громкость",
+	[Key.musicPlayMode]: "Переключить режим воспроизведения",
+	[Key.musicPrev]: "Предыдущий трек",
+	[Key.musicNext]: "Следующий трек",
+	[Key.musicPlaylist]: "Плейлист",
+	[Key.musicNoLyrics]: "Текст песни отсутствует",
+	[Key.musicLoadingLyrics]: "Загрузка текста песни...",
+	[Key.musicFailedLyrics]: "Ошибка загрузки текста песни",
+	[Key.musicNoSongs]: "Нет песен",
+	[Key.musicError]: "Ошибка плеера",
+	[Key.musicPlay]: "Воспроизвести",
+	[Key.musicPause]: "Пауза",
+	[Key.musicProgress]: "Прогресс воспроизведения",
+	[Key.musicCover]: "Обложка",
+	[Key.musicNoCover]: "Нет обложки",
+
+	// Объявление
+	[Key.announcement]: "Объявление",
+	[Key.announcementClose]: "Закрыть",
+
+	[Key.friends]: "Ссылки",
+	[Key.friendsDescription]:
+		"Просматривайте подборку дружественных сайтов и независимых блогов, находите интересные проекты и узнавайте, как подать заявку на обмен ссылками.",
+	[Key.uncategorized]: "Без категории",
+	[Key.noTags]: "Нет тегов",
+
+	[Key.wordCount]: "слово",
+	[Key.wordsCount]: "слова",
+	[Key.minuteCount]: "минута",
+	[Key.minutesCount]: "минуты",
+	[Key.postCount]: "пост",
+	[Key.postsCount]: "постов",
+	[Key.articles]: "Статьи",
+
+	[Key.more]: "Ещё",
+	[Key.collapse]: "Свернуть",
+
+	[Key.author]: "Автор",
+	[Key.publishedAt]: "Опубликовано",
+	[Key.license]: "Лицензия",
+	[Key.bangumi]: "Бангуми",
+
+	// Фильтр и статус Бангуми текст
+	[Key.bangumiPage]: "страница",
+
+	// Категории Бангуми
+
+	// Обновление данных Бангуми
+
+	// Пагинация
+	[Key.paginationPrev]: "Предыдущая",
+	[Key.paginationNext]: "Следующая",
+	[Key.prevPost]: "Предыдущая статья",
+	[Key.nextPost]: "Следующая статья",
+	[Key.paginationPage]: "Страница",
+	[Key.paginationOf]: "из",
+	[Key.paginationStatus]: "Страница {current} из {total}",
+
+	// 404 Страница
+	[Key.notFound]: "404",
+	[Key.notFoundTitle]: "Страница не найдена",
+	[Key.notFoundDescription]:
+		"Извините, страница, которую вы посетили, не существует или была перемещена.",
+	[Key.backToHome]: "Вернуться на главную",
+
+	// RSS Страница
+	[Key.rss]: "RSS лента",
+	[Key.rssDescription]:
+		"Подпишитесь на RSS-ленту сайта, чтобы получать новые статьи в привычном ридере и следить за обновлениями без постоянного посещения сайта.",
+	[Key.rssLink]: "RSS ссылка",
+	[Key.rssCopyToReader]: "Скопировать ссылку в ваш RSS читатель",
+	[Key.rssCopyLink]: "Скопировать ссылку",
+	[Key.rssLatestPosts]: "Последние посты",
+	[Key.rssWhatIsRSS]: "Что такое RSS?",
+	[Key.rssWhatIsRSSDescription]:
+		"RSS (Really Simple Syndication) — стандартный формат для публикации часто обновляемого контента. С RSS вы можете:",
+	[Key.rssBenefit1]:
+		"Получать последний контент сайта вовремя без ручного посещения",
+	[Key.rssBenefit2]: "Управлять подписками на несколько сайтов в одном месте",
+	[Key.rssBenefit3]: "Не пропускать важные обновления и статьи",
+	[Key.rssBenefit4]: "Наслаждаться чистым чтением без рекламы",
+	[Key.rssHowToUse]:
+		"Рекомендуется использовать Feedly, Inoreader или другие RSS читатели для подписки на этот сайт.",
+	[Key.rssCopied]: "RSS ссылка скопирована в буфер обмена!",
+	[Key.rssCopyFailed]:
+		"Ошибка копирования, пожалуйста, скопируйте ссылку вручную",
+
+	// Последнее изменение
+	[Key.lastModifiedPrefix]: "Последнее обновление: ",
+	[Key.lastModifiedOutdated]: "Некоторый контент может быть устаревшим",
+	[Key.lastModifiedDaysAgo]: "{days} дней назад",
+	[Key.year]: "год",
+	[Key.month]: "месяц",
+	[Key.day]: "день",
+	[Key.hour]: "час",
+	[Key.minute]: "минута",
+	[Key.second]: "секунда",
+
+	// Статистика просмотров
+	[Key.pageViews]: "Просмотры",
+	[Key.pageViewsLoading]: "Загрузка...",
+
+	// Закреплено
+	[Key.pinned]: "Закреплено",
+
+	// Похожие статьи
+	[Key.relatedPosts]: "Похожие статьи",
+
+	// Зашифровано
+
+	// Макет списка сообщений
+
+	// Страница спонсорства
+	[Key.sponsor]: "Спонсор",
+	[Key.sponsorTitle]: "Спонсорство",
+	[Key.sponsorDescription]:
+		"Здесь указаны способы стать спонсором и список поддержавших. Ваша поддержка помогает содержать сайт, создавать новый контент и регулярно его обновлять.",
+	[Key.sponsorList]: "Спонсоры",
+	[Key.sponsorTotal]: "Всего спонсорства",
+	[Key.sponsorEmpty]: "Пока нет спонсоров",
+	[Key.scanToSponsor]: "Сканировать для спонсорства",
+
+	// Статистика сайта
+	[Key.siteStats]: "Статистика сайта",
+	[Key.siteStatsPostCount]: "Статьи",
+	[Key.siteStatsCategoryCount]: "Категории",
+	[Key.siteStatsTagCount]: "Теги",
+	[Key.siteStatsVisitors]: "Посетители",
+	[Key.siteStatsSource]: "Источник",
+	[Key.footerRunningDays]: "Работает {days} дней",
+	[Key.footerRunningTime]:
+		"Работает {days} д. {hours} ч. {minutes} мин. {seconds} сек.",
+	[Key.footerLastUpdate]: "Последнее обновление {days} дней назад",
+	[Key.today]: "Сегодня",
+
+	[Key.shareArticle]: "Поделиться",
+	[Key.shareCopyFailed]: "Не удалось скопировать. Скопируйте ссылку вручную.",
+	[Key.scanToShare]: "Сканируйте, чтобы поделиться",
+	[Key.shareQQ]: "QQ",
+	[Key.shareEmail]: "Почта",
+	[Key.shareFeishu]: "Feishu",
+	[Key.shareX]: "X",
+	[Key.shareWhatsApp]: "WhatsApp",
+	[Key.copied]: "Скопировано",
+	[Key.copyLink]: "Копировать ссылку",
+	[Key.shareToQQ]: "Поделиться в QQ",
+	[Key.shareByEmail]: "Поделиться по почте",
+	[Key.shareToFeishu]: "Поделиться в Feishu",
+	[Key.shareToX]: "Поделиться в X",
+	[Key.shareToWhatsApp]: "Поделиться через WhatsApp",
+	[Key.plainTextVersion]: "Обычный текст",
+
+	// Конфигурация блоков коллапсируемого кода
+
+	// Страница галереи
+	[Key.anime]: "Аниме",
+	[Key.animeDescription]:
+		"Стена аниме из коллекции Bangumi — только обложки и названия.",
+	[Key.animeMotto]: "Одно аниме — один кадр плёнки.",
+	[Key.animeAll]: "Все",
+	[Key.animeWish]: "Хочу посмотреть",
+	[Key.animeWatched]: "Просмотрено",
+	[Key.animeWatching]: "Смотрю",
+	[Key.animeOnHold]: "Отложено",
+	[Key.animeDropped]: "Брошено",
+	[Key.animeEmptyAll]: "Пусто, как в классе после уроков.",
+	[Key.animeEmptyWish]: "Ямки выкопаны — жду свободных выходных.",
+	[Key.animeEmptyWatched]: "Пока нет историй, которые хочется запомнить.",
+	[Key.animeEmptyWatching]: "Экран тёмный: следующая серия ещё не вышла.",
+	[Key.animeEmptyOnHold]: "Отложено до настроения.",
+	[Key.animeEmptyDropped]:
+		"Некоторые сериалы стоит проводить на третьей серии.",
+	[Key.animeViewOnBangumi]: "Открыть на Bangumi",
+	[Key.gallery]: "Галерея",
+	[Key.galleryDescription]:
+		"Просматривайте альбомы сайта, находите изображения и работы по темам, сохраняйте интересные моменты и творческие заметки.",
+	[Key.galleryPhotos]: "фото",
+	[Key.galleryNoAlbums]: "Пока нет альбомов",
+	[Key.galleryBackToAlbums]: "Вернуться к альбомам",
+
+	// Страница коллекций API
+	[Key.collections]: "Коллекции",
+	[Key.collectionsDescription]:
+		"Изучайте каталог полезных инструментов, открытых API и ссылок на ресурсы, собранных на сайте. Быстро находите подходящие сервисы по категориям.",
+	[Key.collectionsEmpty]: "Нет сохранённых API",
+
+	// Страница статистики
+	[Key.stats]: "Статистика",
+
+	// Защита паролем
+	[Key.passwordProtected]: "Защищено паролем",
+	[Key.passwordProtectedDesc]:
+		"Эта статья защищена паролем. Пожалуйста, введите пароль для просмотра содержимого.",
+	[Key.passwordHint]: "Подсказка",
+	[Key.passwordPlaceholder]: "Введите пароль",
+	[Key.passwordSubmit]: "Разблокировать",
+	[Key.passwordError]: "Неверный пароль, попробуйте снова.",
+	[Key.passwordProtectedRss]:
+		"Эта статья зашифрована. Пожалуйста, посетите сайт для просмотра.",
+
+	// 导航 Logo 资料卡
+	[Key.profileMonthWeek]: "{month}, неделя {week}",
+	[Key.profilePostCount]: "{count} пуб.",
+	[Key.otherSites]: "Другие сайты",
+	[Key.profileHeatmap]: "Тепловая карта публикаций",
+	[Key.qqGroup]: "QQ Группа",
+	[Key.navPosts]: "Статьи",
+	[Key.navMy]: "Другое",
+	[Key.navMoments]: "Моменты",
+	[Key.navCategories]: "Категории",
+	[Key.navLinks]: "Навигация",
+	// ===== 通用操作 =====
+	[Key.close]: "Закрыть",
+	[Key.expand]: "Развернуть",
+	[Key.retry]: "Повторить",
+	[Key.cancel]: "Отмена",
+	[Key.save]: "Сохранить",
+	[Key.deleteLabel]: "Удалить",
+	[Key.send]: "Отправить",
+	[Key.login]: "Войти",
+	[Key.logout]: "Выйти",
+	[Key.gotIt]: "Понятно",
+	[Key.viewDetails]: "Подробнее",
+	[Key.backToTop]: "Наверх",
+	[Key.top]: "Вверх",
+	[Key.menu]: "Меню",
+	[Key.theme]: "Тема",
+	[Key.tools]: "Инструменты",
+	[Key.breadcrumb]: "Навигационная цепочка",
+	[Key.copyPrefix]: "Копировать",
+	[Key.copyTemplate]: "Копировать шаблон",
+	[Key.copyNotice]: "Скопировано. При перепечатке укажите ссылку на эту статью",
+
+	// ===== 悬浮坞 / 导航 / 主题 =====
+	[Key.switchToDark]: "Включить тёмную тему",
+	[Key.switchToLight]: "Включить светлую тему",
+	[Key.toggleDock]: "Панель инструментов",
+	[Key.announcementTicker]: "Бегущая строка объявлений",
+	[Key.viewAnnouncement]: "Открыть объявление",
+
+	// ===== 搜索弹窗 =====
+	[Key.searchArticles]: "Поиск по статьям",
+	[Key.searchPlaceholder1]: "Поиск по статьям, тегам, категориям...",
+	[Key.searchPlaceholder2]: "Введите ключевое слово",
+	[Key.searchPlaceholder3]: "Попробуйте «Astro» или «Svelte»",
+	[Key.searchPlaceholder4]: "ESC — закрыть панель поиска",
+	[Key.searchViewAllPrefix]: "Все",
+	[Key.searchViewAllSuffix]: "результатов →",
+	[Key.searchHintClose]: "ESC закрыть",
+	[Key.searchHintSearch]: "ENTER искать",
+	[Key.searchHintToggle]: "Ctrl+K переключить",
+	// ===== 首页 Hero =====
+	[Key.techBlogSuffix]: " — техноблог",
+
+	// ===== 首页数据层 =====
+	[Key.siteData]: "Данные сайта",
+	[Key.mapGuide]: "Путеводитель",
+	[Key.siteVisits]: "Посещения",
+	[Key.visitsLoading]: "Загрузка статистики посетителей",
+	[Key.visitTrajectory]: "Траектория посещений",
+	[Key.articleArchive]: "Архив статей",
+	[Key.contentIndex]: "Индекс контента",
+	[Key.pinnedPosts]: "Закреплённые статьи",
+	[Key.latestUpdates]: "Последние обновления",
+	[Key.switchPinnedPost]: "Следующая закреплённая статья",
+	[Key.openPost]: "Открыть текущую статью",
+	[Key.viewPinnedPostPrefix]: "Открыть закреплённую: ",
+	[Key.viewLatestPostPrefix]: "Открыть последнюю: ",
+	[Key.continueReadingFallback]: "Откройте статью, чтобы продолжить чтение.",
+	[Key.noPinnedContent]: "Нет закреплённого контента",
+	[Key.noPosts]: "Статей пока нет",
+	[Key.categoryIndex]: "Каталог категорий",
+	[Key.viewAll]: "Показать все",
+	[Key.categoryUnit]: " категорий",
+	[Key.tagIndex]: "Каталог тегов",
+	[Key.tagUnit]: " тегов",
+	[Key.browseAllTags]: "Все теги",
+	[Key.tagIndexDescription]:
+		"Просмотр всех статей сайта по тегам — всего {count} тегов. Теги упорядочены по числу статей; выберите тег, чтобы увидеть все статьи по теме.",
+	[Key.tagPageDescription]:
+		"Все статьи с тегом «{tag}» — {count} шт. Сначала новые: практические заметки и разборы по связанным темам.",
+	[Key.categoryPageDescription]:
+		"Все статьи в категории «{category}» — {count} шт. Сначала новые: практические заметки и разборы в этой категории.",
+	[Key.relatedTags]: "Связанные теги",
+	[Key.subscribeContact]: "Подписка и контакты",
+	[Key.contactMethods]: "Контакты",
+	[Key.viewsLabel]: "Просмотры",
+	[Key.viewsBrowseLabel]: "Просмотры",
+
+	// ===== 页脚 =====
+	[Key.privacyPolicy]: "Политика конфиденциальности",
+	[Key.userAgreement]: "Пользовательское соглашение",
+	[Key.policeBeianAlt]: "Регистрация в полиции КНР",
+
+	// ===== 文章列表页 =====
+	[Key.publishDatePrefix]: "Опубликовано: ",
+	[Key.viewPostPrefix]: "Открыть статью: ",
+	[Key.encryptedPost]: "Зашифрованная статья",
+	[Key.totalPostsPrefix]: "Всего",
+	[Key.sortPosts]: "Сортировка статей",
+	[Key.sortLatest]: "Новые",
+	[Key.sortOldest]: "Старые",
+	[Key.sortPopular]: "Популярные",
+	[Key.sortByPrefix]: "Сортировка: ",
+	[Key.sortBySuffix]: "",
+	[Key.regularPosts]: "Обычные статьи",
+	[Key.noRegularPosts]: "Пока нет обычных статей",
+	[Key.noPostsHint]: "Новый контент появится здесь.",
+	[Key.paginationNav]: "Постраничная навигация статей",
+
+	// ===== 相对时间 =====
+
+	// ===== 友链 =====
+	[Key.friendSiteInfo]: "Информация о сайте",
+	[Key.siteNameLabel]: "Название сайта",
+	[Key.siteDescLabel]: "Описание сайта",
+	[Key.siteUrlLabel]: "Ссылка на сайт",
+	[Key.siteAvatarLabel]: "Ссылка на аватар",
+	[Key.applyProcess]: "Процесс заявки",
+	[Key.applyStep1Title]: "Добавьте нашу ссылку",
+	[Key.applyStep1Desc]:
+		"Сначала добавьте информацию о нашем сайте на вашу страницу ссылок — поля выше можно скопировать",
+	[Key.applyStep2Title]: "Подайте заявку в комментариях",
+	[Key.applyStep2Desc]:
+		"Скопируйте и измените шаблон ниже, затем отправьте его в комментариях на этой странице",
+	[Key.applyStep3Title]: "Ожидание проверки",
+	[Key.applyStep3Desc]:
+		"Мы добавим вашу ссылку как можно скорее после проверки информации",
+	[Key.friendNotesTitle]: "Примечания",
+	[Key.friendSelfApply]: "Самостоятельная заявка (рекомендуется)",
+	[Key.goToComments]: "К комментариям",
+	[Key.friendListAria]: "Список дружеских ссылок",
+	[Key.friendFilterAria]: "Фильтр ссылок по типу",
+	[Key.applyFriendLink]: "Обменяться ссылками",
+	[Key.avatarSuffix]: " — аватар",
+	[Key.friendEmptyTitle]: "В этой категории нет ссылок",
+	[Key.friendEmptyHint]: "Выберите другой тип блогов",
+
+	// ===== 音乐可视化 =====
+	[Key.playModeList]: "По списку",
+	[Key.playModeSingle]: "Повтор трека",
+	[Key.playModeShuffle]: "Случайный порядок",
+	[Key.currentTrack]: "Текущий трек",
+	[Key.musicPlayerLabel]: "Музыкальный плеер",
+	[Key.viewPlaylist]: "Открыть плейлист",
+	[Key.playbackControls]: "Управление воспроизведением",
+	[Key.playlistSwitch]: "Смена плейлиста",
+	[Key.backToPlayer]: "Назад к плееру",
+	[Key.currentPlaylist]: "Текущий плейлист",
+	[Key.playlistLoading]: "Загрузка плейлиста",
+	[Key.musicVisualizer]: "Музыкальная визуализация",
+	[Key.musicVisualizer3D]: "3D-визуализация",
+	[Key.musicVisualizerDescription]:
+		"Откройте иммерсивную музыкальную визуализацию, где воспроизведение превращается в динамичный трёхмерный ландшафт с атмосферными эффектами.",
+
+	// ===== 弹窗 / 杂项 =====
+	[Key.pageLoading]: "Загрузка страницы",
+	[Key.pageLoadingAnimation]: "Анимация загрузки",
+	[Key.categoryFolderMeta]: "{posts} статей · {tags} тегов",
+	[Key.iconNotFound]: "Иконка не найдена: {icon}",
+	[Key.aboutSitePrefix]: "Об авторе: ",
+
+	// ===== 页面级描述 =====
+	[Key.archiveDescription]:
+		"Просматривайте все статьи по дате публикации, используйте категории, теги и фильтры для поиска тем и возвращайтесь к истории материалов сайта.",
+	[Key.tagGraphPageTitle]: "Граф тегов",
+	[Key.tagGraphPageDescription]:
+		"Изучайте статьи сайта через граф категорий и тегов, находите интересующие темы, связанные материалы и удобные пути для дальнейшего чтения.",
+	[Key.categoryExplorerTitle]: "Категории и теги",
+	[Key.categoryExplorerViewPosts]: "Все статьи",
+	[Key.categoryExplorerAria]: "Обзор категорий и тегов",
+	[Key.listDescription]:
+		"Все статьи блога в виде карточек, отсортированных по дате публикации. Постраничная навигация дает прямой доступ к более ранним материалам и помогает быстро найти нужное.",
+	[Key.noDescriptionFallback]: "Описание отсутствует. Откройте статью целиком.",
+	[Key.searchDescription]:
+		"Ищите опубликованные статьи и связанные материалы на сайте. Введите ключевые слова, чтобы быстро найти темы, заголовки и сведения из текста.",
+	[Key.aboutDescription]:
+		"Знакомьтесь: Rana — автор этого сайта, фанат аниме-культуры и преданный поклонник Канамэ Раны: смотрит аниме, следит за лайвами и иногда пишет о том, как возится с этим блогом.",
+	[Key.albumPrefix]: "Альбом: ",
+	[Key.sponsorChooseMethod]: "Выберите способ оплаты",
+	[Key.sponsorNotAvailable]: "Пока недоступно",
+	[Key.postAiSummaryLabel]: "AI-сводка",
+	[Key.postCoverLabel]: "Обложка",
+	[Key.coverImageAltSuffix]: " — обложка",
+
+	[Key.tagGraphAccessible]:
+		"Граф связей тегов: {tags} тегов и {links} связей. Выберите тег стрелками, откройте клавишей Enter.",
+	[Key.tagGraphEmpty]: "Связей тегов пока нет",
+	[Key.tagGraphPreparing]: "Подготовка графа…",
+	[Key.tagGraphFailed]: "Не удалось загрузить граф",
+	[Key.kgDetailTitle]: "Сведения об узле",
+	[Key.kgSectionsCount]: "{count} разделов",
+	[Key.kgPanelTitle]: "Управление графом",
+	[Key.kgSectionFilters]: "Фильтры",
+	[Key.kgSectionGroups]: "Категории",
+	[Key.kgTierCategory]: "Категории",
+	[Key.kgTierTag]: "Теги",
+	[Key.kgTierPost]: "Статьи",
+	[Key.kgTierHeading]: "Заголовки",
+	[Key.kgSearch]: "Поиск узлов…",
+	[Key.kgMinPosts]: "Минимум статей",
+	[Key.kgShowCooccurrence]: "Связи совстречаемости тегов",
+	[Key.kgParticles]: "Движущиеся частицы",
+	[Key.kgPlay]: "Воспроизвести",
+	[Key.kgPause]: "Пауза",
+	[Key.kgResetView]: "Сбросить вид",
+	[Key.kgLayoutMindmap]: "Переключить на минд-карту",
+	[Key.kgLayoutForce]: "Переключить на силовой граф",
+	[Key.postNavBack]: "Назад",
+	[Key.postNavCategory]: "Сменить категорию",
+	[Key.archiveMotto]:
+		"Время не оборачивается, но все пройденные дороги оставляет здесь.",
+	[Key.collectionsMotto]:
+		"Хорошие инструменты не шумят — они лишь приближают вас к задуманному.",
+	[Key.aboutMotto]:
+		"Кто я — на это медленно отвечает лишь то, что я успел написать.",
+	[Key.friendsMotto]:
+		"Между двумя огнями лежит ночь — потому они и видят друг друга.",
+	[Key.sponsorMotto]:
+		"Любовь к делу не просит награды, но замеченная — идёт дальше.",
+	[Key.galleryMotto]: "Лишь когда падает затвор, время обретает форму.",
+	[Key.rssMotto]: "Не нужно догонять прилив — он придёт к вам сам.",
+	[Key.postsMotto]:
+		"Мы записываем, чтобы однажды продуманное не развеял ветер.",
+	[Key.searchMotto]: "Каждый ответ скрыт в том, как задан вопрос.",
+	[Key.kgStats]: "{visible} / {total} узлов · {links} связей",
+	[Key.kgRelations]: "{count} связей",
+	[Key.kgLoaded]: "Граф знаний загружен",
+	[Key.switchPinnedAria]: "Переключить закреплённые",
+	[Key.switchLatestAria]: "Переключить последние",
+	[Key.openPostPrefix]: "Открыть статью: ",
+	[Key.characterDialogue]: "Диалог персонажа",
+	[Key.dialogueNext]: "Следующая реплика",
+	[Key.switchLanguage]: "Переключить язык",
+};

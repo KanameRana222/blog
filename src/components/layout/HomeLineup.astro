@@ -1,0 +1,128 @@
+---
+import { homeConfig, homeLineupConfig } from "@/config";
+
+const config = homeLineupConfig;
+const isEnabled = config.enabled && config.panels.length === 5;
+const interlude = config.interlude;
+
+// 幕间结束、长条与大字散场后，用影像层的 act2 背景图从黑场里铺上来收尾，
+// 与下一层 HomeBlinds 的同一张图无缝衔接
+const backdropImage = homeConfig.homeBlinds.enabled
+	? homeConfig.homeBlinds.reveal.backgroundImage
+	: "";
+---
+
+{
+	isEnabled && (
+		<section
+			class="home-lineup"
+			id="home-lineup"
+			aria-hidden="true"
+			data-lineup
+			data-scroll-distance={String(config.scrollDistance)}
+		>
+			<div class="home-lineup__rail">
+				{config.panels.map((panel, index) => (
+					<article
+						class="home-lineup__panel"
+						data-lineup-panel
+						data-direction={index % 2 === 0 ? "up" : "down"}
+					>
+						<img
+							class="home-lineup__panel-image"
+							data-lineup-image
+							src={panel.image}
+							alt={panel.alt}
+							loading="eager"
+							decoding="async"
+						/>
+						<div
+							class="home-lineup__panel-copy"
+							data-lineup-copy
+							style={`--panel-image: url(${panel.image})`}
+						>
+							<div class="home-lineup__panel-title-bar">
+								<span class="home-lineup__panel-label">
+									{panel.english}
+								</span>
+								<strong>{panel.title}</strong>
+								<span class="home-lineup__panel-description">
+									{panel.description}
+								</span>
+							</div>
+						</div>
+					</article>
+				))}
+			</div>
+
+			{interlude && (
+				<div class="home-lineup__interlude" data-lineup-interlude aria-hidden="true">
+					<div class="home-lineup__interlude-bg" data-lineup-interlude-bg></div>
+
+					<div class="home-lineup__interlude-strips">
+						<img
+							class="home-lineup__interlude-strip home-lineup__interlude-strip--left"
+							data-lineup-strip-left
+							src={interlude.stripLeft}
+							alt=""
+							loading="lazy"
+							decoding="async"
+						/>
+						<img
+							class="home-lineup__interlude-strip home-lineup__interlude-strip--right"
+							data-lineup-strip-right
+							src={interlude.stripRight}
+							alt=""
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+
+					<div class="home-lineup__interlude-copy" data-lineup-interlude-copy>
+						<span class="home-lineup__interlude-copy-text home-lineup__interlude-copy-text--left">
+							{interlude.copyLeft}
+						</span>
+						<span class="home-lineup__interlude-copy-text home-lineup__interlude-copy-text--right">
+							{interlude.copyRight}
+						</span>
+					</div>
+
+					<img
+						class="home-lineup__interlude-fg"
+						data-lineup-interlude-fg
+						src={interlude.foreground}
+						alt=""
+						loading="lazy"
+						decoding="async"
+					/>
+				</div>
+			)}
+
+			{backdropImage && (
+				<div class="home-lineup__backdrop" data-lineup-backdrop>
+					<img
+						class="home-lineup__backdrop-image"
+						src={backdropImage}
+						alt=""
+						loading="eager"
+						decoding="async"
+					/>
+				</div>
+			)}
+		</section>
+	)
+}
+
+<script>
+	import {
+		bootHomeLineup,
+		teardownHomeLineup,
+	} from "@/utils/home-lineup-controller";
+	import { bindHomeLayer } from "@/utils/home-lifecycle";
+
+	// 带 pin，必须在 Swup 替换容器之前拆掉（同 hero / blinds）
+	bindHomeLayer("lineup", {
+		boot: bootHomeLineup,
+		teardown: teardownHomeLineup,
+	});
+</script>

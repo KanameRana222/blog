@@ -1,0 +1,116 @@
+---
+import DropdownItem from "@components/common/DropdownItem.astro";
+import Icon from "@components/common/Icon.astro";
+import { LinkPresets } from "@/constants/link-presets";
+import { LinkPreset, type NavBarLink } from "@/types/config";
+import { url } from "@/utils/url-utils";
+
+interface Props {
+	link: NavBarLink;
+	/** 在导航栏中的序号（激活判定沿用，不再与共享面板配对） */
+	index: number;
+	class?: string;
+}
+
+const { link, index, class: className } = Astro.props;
+
+// 检查 link 是否存在
+if (!link) {
+	return null;
+}
+
+// 子项可能是 LinkPreset 数字，先解析成完整节点；
+// 每一项自己带下拉面板（不再集中渲染进共享面板），所以这里要拿到全部子项
+const children = (link.children ?? [])
+	.map((child) =>
+		typeof child === "number" ? LinkPresets[child as LinkPreset] : child,
+	)
+	.filter((child): child is NavBarLink => child !== null);
+const hasChildren = children.length > 0;
+---
+
+<div
+	class:list={["dropdown-container", className]}
+	data-dropdown
+	data-dropdown-index={index}
+	data-active-path-prefixes={link.activePathPrefixes?.join(" ")}
+>
+	{hasChildren ? (
+		<button
+			class="btn-plain scale-animation rounded-lg h-9 font-bold px-3 pr-7 active:scale-95 dropdown-trigger relative"
+			aria-expanded="false"
+			aria-haspopup="true"
+			data-dropdown-trigger
+		>
+			<div class="flex items-center gap-1.5">
+				{link.icon && (
+					<span class="navbar-trigger-icon" data-navbar-icon-template aria-hidden="true">
+						<Icon name={link.icon} is:inline class="text-[1.05rem]" />
+					</span>
+				)}
+				{link.name}
+			</div>
+			<Icon name="material-symbols:keyboard-arrow-down-rounded" is:inline class="text-[1.1rem] transition-transform duration-200 dropdown-arrow absolute right-2.5 top-1/2 -translate-y-1/2" />
+		</button>
+	) : (
+		<a
+			aria-label={link.name}
+			href={link.external ? link.url : url(link.url)}
+			target={link.external ? "_blank" : null}
+			class="btn-plain scale-animation rounded-lg h-9 font-bold px-3 active:scale-95"
+		>
+			<div class="flex items-center gap-1.5">
+				{link.icon && (
+					<span class="navbar-trigger-icon" data-navbar-icon-template aria-hidden="true">
+						<Icon name={link.icon} is:inline class="text-[1.05rem]" />
+					</span>
+				)}
+				{link.name}
+				{link.external && <Icon name="fa7-solid:arrow-up-right-from-square" is:inline class="text-[0.8rem] transition -translate-y-px ml-1 text-black/20 dark:text-white/20" />}
+			</div>
+		</a>
+	)}
+
+	{hasChildren && (
+		<div class="dropdown-menu" data-dropdown-menu>
+			<div class="dropdown-content">
+				{children.map((child, childIndex) => {
+					const isLast = childIndex === children.length - 1;
+					return child.action ? (
+						<button
+							type="button"
+							class={`dropdown-item action-item flex transition whitespace-nowrap items-center justify-start! w-full btn-plain scale-animation h-9 px-3 font-medium active:scale-95 ${isLast ? "" : "mb-0.5"}`}
+							data-action={child.action}
+						>
+							{child.icon && <Icon name={child.icon} is:inline class="text-[1.2rem] mr-3 navbar-icon" />}
+							<span>{child.name}</span>
+						</button>
+					) : (
+						<DropdownItem
+							href={child.external ? child.url : url(child.url)}
+							target={child.external ? "_blank" : undefined}
+							isLast={isLast}
+							class="dropdown-item"
+						>
+							{child.icon && <Icon name={child.icon} is:inline class="text-[1.2rem] mr-3 navbar-icon" />}
+							<span>{child.name}</span>
+							{child.external && (
+								<Icon name="fa7-solid:arrow-up-right-from-square" is:inline class="text-[0.7rem] text-black/25 dark:text-white/25 ml-auto" />
+							)}
+						</DropdownItem>
+					);
+				})}
+			</div>
+		</div>
+	)}
+</div>
+
+<!-- 样式见 src/styles/layout/dropdown-menu.css -->
+
+<script>
+	import { initNavbarDropdownDelegation } from "@/utils/navbar-dropdown-controller";
+	import { definePersistentIsland } from "@/utils/swup-lifecycle";
+
+	// 点击/键盘委托在 document 上，导航栏常驻只需注册一次
+	definePersistentIsland("dropdown-menu", initNavbarDropdownDelegation);
+</script>

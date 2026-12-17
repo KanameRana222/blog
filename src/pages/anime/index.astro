@@ -1,0 +1,201 @@
+---
+import PageTitle from "@components/common/PageTitle.astro";
+import { animeConfig, siteConfig } from "@/config";
+import animeData from "@/data/bangumi.json";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import type { AnimeEntry, AnimeStatus } from "@/types/anime";
+import "@/styles/pages/anime.css";
+
+if (!siteConfig.pages.anime) {
+	return Astro.redirect("/404/");
+}
+
+const title = i18n(I18nKey.anime);
+const description = i18n(I18nKey.animeDescription);
+
+// 构建期只读本地 JSON，不联网
+const entries = (animeData as AnimeEntry[]).filter(
+	(entry) => entry?.id && (entry.name || entry.nameCn),
+);
+
+// 演示数据会带 demo 标记，页面上会提示「跑 pnpm bangumi 换成真实收藏」
+const hasDemo = entries.some((entry) => entry.demo === true);
+
+const statusLabel: Record<AnimeStatus, string> = {
+	1: i18n(I18nKey.animeWish),
+	2: i18n(I18nKey.animeWatched),
+	3: i18n(I18nKey.animeWatching),
+	4: i18n(I18nKey.animeOnHold),
+	5: i18n(I18nKey.animeDropped),
+};
+
+const statusEmpty: Record<AnimeStatus, string> = {
+	1: i18n(I18nKey.animeEmptyWish),
+	2: i18n(I18nKey.animeEmptyWatched),
+	3: i18n(I18nKey.animeEmptyWatching),
+	4: i18n(I18nKey.animeEmptyOnHold),
+	5: i18n(I18nKey.animeEmptyDropped),
+};
+
+const statusKao: Record<AnimeStatus, string> = {
+	1: "(´▽｀)",
+	2: "(＾▽＾)",
+	3: "(￣▽￣)",
+	4: "(－_－)",
+	5: "(´･ω･`)",
+};
+
+const statuses: AnimeStatus[] = [3, 1, 2, 4, 5];
+
+const tabs = [
+	{
+		id: "all",
+		label: i18n(I18nKey.animeAll),
+		count: entries.length,
+		empty: i18n(I18nKey.animeEmptyAll),
+		kao: "(・ω・)",
+	},
+	...statuses.map((status) => ({
+		id: String(status),
+		label: statusLabel[status],
+		count: entries.filter((entry) => entry.status === status).length,
+		empty: statusEmpty[status],
+		kao: statusKao[status],
+	})),
+];
+
+const bgmProfile = `https://bgm.tv/user/${animeConfig.userId}`;
+---
+
+<MainGridLayout title={title} description={description} hasOwnH1={true}>
+	<div class="flex w-full rounded-(--radius-large) overflow-hidden relative">
+		<div class="card-base z-10 px-9 py-6 relative w-full">
+			<div class="mb-8">
+				<PageTitle
+					title={title}
+					eyebrow="ANIME"
+					description={i18n(I18nKey.animeMotto)}
+					variant="stacked"
+				/>
+				<div class="anime-perf" aria-hidden="true"></div>
+			</div>
+
+			<div class="anime-page" data-anime-page>
+				<div class="anime-head">
+					{hasDemo && (
+						<p class="anime-demo-hint">
+							当前展示的是演示数据，跑一次 <code>pnpm bangumi</code> 就会换成你的真实收藏。
+						</p>
+					)}
+					<div class="flex flex-wrap items-center justify-between gap-3">
+						<div class="anime-tabs" role="tablist" aria-label={title}>
+							{tabs.map((tab, index) => (
+								<button
+									class="anime-tab"
+									type="button"
+									role="tab"
+									aria-selected={index === 0 ? "true" : "false"}
+									data-anime-tab={tab.id}
+								>
+									<span>{tab.label}</span>
+									<span class="anime-tab__count">{tab.count}</span>
+								</button>
+							))}
+						</div>
+						<a
+							class="text-xs text-(--content-meta) underline decoration-dotted underline-offset-4 hover:text-(--deep-text)"
+							href={bgmProfile}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{i18n(I18nKey.animeViewOnBangumi)}
+						</a>
+					</div>
+				</div>
+
+				<div class="anime-stage" data-anime-stage>
+					{entries.length > 0 && (
+						<div class="anime-grid">
+							{entries.map((entry) => {
+								const name = entry.nameCn || entry.name;
+								const initial = name.trim().slice(0, 2);
+								return (
+									<a
+										class="anime-card"
+										href={`https://bgm.tv/subject/${entry.id}`}
+										target="_blank"
+										rel="noopener noreferrer"
+										data-anime-card
+										data-anime-status={entry.status}
+										data-anime-tint={entry.tint}
+										style={`--tint: ${entry.tint}`}
+										title={name}
+									>
+										<div class="anime-card__poster">
+											{entry.cover ? (
+												<img
+													src={entry.cover}
+													alt={name}
+													loading="lazy"
+													decoding="async"
+												/>
+											) : (
+												<span class="anime-card__initial" aria-hidden="true">
+													{initial}
+												</span>
+											)}
+											<span class="anime-card__beam" aria-hidden="true" />
+											<span class="anime-card__badge">
+												{statusLabel[entry.status]}
+											</span>
+											{typeof entry.score === "number" && entry.score > 0 && (
+												<span class="anime-card__score">
+													{entry.score.toFixed(1)}
+												</span>
+											)}
+										</div>
+										<p class="anime-card__name">{name}</p>
+									</a>
+								);
+							})}
+						</div>
+					)}
+
+					{tabs.map((tab) => (
+						<div
+							class="anime-empty"
+							data-anime-empty={tab.id}
+							hidden={tab.id !== "all" || tab.count > 0}
+						>
+							<span class="anime-empty__kao" aria-hidden="true">
+								{tab.kao}
+							</span>
+							<p>{tab.empty}</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</div>
+	</div>
+</MainGridLayout>
+
+<script>
+	import { initAnimePage } from "@/utils/anime-page-controller";
+	import { definePageIsland } from "@/utils/swup-lifecycle";
+
+	let cleanup: (() => void) | null = null;
+
+	definePageIsland({
+		name: "anime:page",
+		match: () => document.querySelector("[data-anime-page]") !== null,
+		mount: () => {
+			cleanup = initAnimePage();
+		},
+		unmount: () => {
+			cleanup?.();
+			cleanup = null;
+		},
+	});
+</script>

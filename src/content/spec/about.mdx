@@ -1,0 +1,47 @@
+import AboutChatBubble from "@/components/about/AboutChatBubble.astro";
+import AboutProfileCard from "@/components/about/AboutProfileCard.astro";
+import AboutSocialLinks from "@/components/about/AboutSocialLinks.astro";
+import AboutTechStack from "@/components/about/AboutTechStack.astro";
+import AboutTimeline from "@/components/about/AboutTimeline.astro";
+import ranaAvatar from "@/assets/images/avatar.webp";
+
+## 关于我 / About Me
+
+欢迎来到<AboutProfileCard
+	id="rana"
+	trigger="Rana"
+	name="Rana"
+	role="要乐奈单推的二次元"
+	description="追番、补番、看 Live，顺手折腾这个博客。"
+	avatar={ranaAvatar}
+/>的自留地。
+
+这里没有什么宏大叙事：追新番、补老番、把喜欢的歌循环到烂，偶尔把折腾这个小站的过程记下来。
+
+本命是要乐奈——那个我行我素、像猫一样自由的吉他手。她说出「おもしれー女」的那一刻，我就知道这坑出不去了。
+
+### Q1：这个站点用到了哪些技术栈？
+
+骨架是`Astro`，血肉是`Svelte`，皮囊交给`Tailwind CSS`，换页靠`Swup`丝滑过渡，搜东西有`Pagefind`。点开下面自己看～
+
+<AboutTechStack />
+
+从零搭起一个小站，再一点点改成自己喜欢的样子，这个过程本身就挺好玩。
+
+<AboutTimeline />
+
+### Q2：站长社交圈有哪些？
+
+想聊番、聊 Live、催更，或者单纯想找个人一起吐槽新番，都可以从下面找到我～
+
+<AboutSocialLinks />
+
+### Q3：本站开源吗？
+
+<AboutChatBubble>本站基于某开源项目，代码就在下面，拿去不谢。</AboutChatBubble>
+
+::github{repo="MmzMing/my-blog"}
+
+<AboutChatBubble>另外还有个 3D 线条小房间，喜欢的话记得给作者MmzMing点个星星。</AboutChatBubble>
+
+::github{repo="MmzMing/3D-HOME"}

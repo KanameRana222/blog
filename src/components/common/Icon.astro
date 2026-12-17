@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { getIconParts } from "@/constants/icons";
+
+/**
+ * 统一图标组件
+ * 图标数据全部来自 src/constants/icons.ts（手工维护的字典），
+ * 不区分图标来源，只按 name 取 viewBox 与内部内容。
+ */
+interface Props extends HTMLAttributes<"svg"> {
+	name: string;
+	/** 兼容旧调用点：直接输出内联 SVG，不需要 symbol */
+	"is:inline"?: boolean;
+	size?: number | string;
+}
+
+const { name, size, "is:inline": _isInline, ...rest } = Astro.props;
+void _isInline;
+
+const icon = getIconParts(name);
+if (!icon && import.meta.env.DEV) {
+	console.warn(`[Icon] 未注册的图标: ${name}`);
+}
+
+const dimension = size ? `${size}px` : "1em";
+---
+
+{icon ? (
+	<svg
+		viewBox={icon.viewBox}
+		width={dimension}
+		height={dimension}
+		fill="currentColor"
+		{...rest}
+		set:html={icon.body}
+	/>
+) : (
+	<svg viewBox="0 0 24 24" width={dimension} height={dimension} aria-hidden="true" {...rest}>
+		<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3" />
+	</svg>
+)}

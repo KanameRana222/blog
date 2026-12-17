@@ -1,0 +1,391 @@
+[
+	{
+		"id": 282372,
+		"name": "安達としまむら",
+		"nameCn": "安达与岛村",
+		"cover": "/bangumi/282372.webp",
+		"tint": "#bb9aa8",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:35:54+08:00"
+	},
+	{
+		"id": 279541,
+		"name": "少女☆寸劇 オールスタァライト",
+		"nameCn": "少女☆寸剧 All Starlight",
+		"cover": "/bangumi/279541.webp",
+		"tint": "#ca9497",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:35:06+08:00"
+	},
+	{
+		"id": 294135,
+		"name": "劇場版 少女☆歌劇 レヴュースタァライト",
+		"nameCn": "剧场版 少女☆歌剧 Revue Starlight",
+		"cover": "/bangumi/294135.webp",
+		"tint": "#7496b8",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:34:59+08:00"
+	},
+	{
+		"id": 294134,
+		"name": "少女☆歌劇 レヴュースタァライト ロンド・ロンド・ロンド",
+		"nameCn": "少女☆歌剧 Revue Starlight RONDO·RONDO·RONDO",
+		"cover": "/bangumi/294134.webp",
+		"tint": "#98acc3",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:34:57+08:00"
+	},
+	{
+		"id": 214265,
+		"name": "少女☆歌劇 レヴュースタァライト",
+		"nameCn": "少女☆歌剧 Revue Starlight",
+		"cover": "/bangumi/214265.webp",
+		"tint": "#c9adb2",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:34:54+08:00"
+	},
+	{
+		"id": 243787,
+		"name": "ゆるゆり、",
+		"nameCn": "摇曳百合、",
+		"cover": "/bangumi/243787.webp",
+		"tint": "#dac0bd",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:34:19+08:00"
+	},
+	{
+		"id": 127573,
+		"name": "ゆるゆり さん☆ハイ！",
+		"nameCn": "摇曳百合 3☆High!",
+		"cover": "/bangumi/127573.webp",
+		"tint": "#d7c0be",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:34:11+08:00"
+	},
+	{
+		"id": 99796,
+		"name": "ゆるゆり なちゅやちゅみ!",
+		"nameCn": "摇曳百合 夏日时光！",
+		"cover": "/bangumi/99796.webp",
+		"tint": "#9d9dac",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:34:08+08:00"
+	},
+	{
+		"id": 28900,
+		"name": "ゆるゆり♪♪",
+		"nameCn": "摇曳百合♪♪",
+		"cover": "/bangumi/28900.webp",
+		"tint": "#acbec8",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:34:01+08:00"
+	},
+	{
+		"id": 243981,
+		"name": "やがて君になる",
+		"nameCn": "终将成为你",
+		"cover": "/bangumi/243981.webp",
+		"tint": "#dfb192",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:33:51+08:00"
+	},
+	{
+		"id": 543360,
+		"name": "上伊那ぼたん、酔へる姿は百合の花",
+		"nameCn": "上伊那牡丹，酒醉身姿似百合花般",
+		"cover": "/bangumi/543360.webp",
+		"tint": "#b2a5a0",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:32:13+08:00"
+	},
+	{
+		"id": 541285,
+		"name": "きみが死ぬまで恋をしたい",
+		"nameCn": "与你相恋到生命尽头",
+		"cover": "/bangumi/541285.webp",
+		"tint": "#88a6c5",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:31:22+08:00"
+	},
+	{
+		"id": 537409,
+		"name": "ぼっち・ざ・ろっく！ 第2期",
+		"nameCn": "孤独摇滚！第二季",
+		"cover": "/bangumi/537409.webp",
+		"tint": "#72605c",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:09:59+08:00"
+	},
+	{
+		"id": 591584,
+		"name": "カードファイト!! ヴァンガード Divinez 幻真星戦編",
+		"nameCn": "卡片战斗先导者 Divinez 幻真星战篇",
+		"cover": "/bangumi/591584.webp",
+		"tint": "#5d3948",
+		"status": 1,
+		"updatedAt": "2026-10-22T14:08:24+08:00"
+	},
+	{
+		"id": 504950,
+		"name": "リコリス・リコイル Friends are thieves of time.",
+		"nameCn": "莉可丽丝：友谊是时间的窃贼",
+		"cover": "/bangumi/504950.webp",
+		"tint": "#c2aca6",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:36:33+08:00"
+	},
+	{
+		"id": 364450,
+		"name": "リコリス・リコイル",
+		"nameCn": "莉可丽丝",
+		"cover": "/bangumi/364450.webp",
+		"tint": "#7d7f8b",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:36:30+08:00"
+	},
+	{
+		"id": 415166,
+		"name": "ささやくように恋を唄う",
+		"nameCn": "恋语轻唱",
+		"cover": "/bangumi/415166.webp",
+		"tint": "#bda5bb",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:35:34+08:00"
+	},
+	{
+		"id": 604826,
+		"name": "超かぐや姫！",
+		"nameCn": "超辉夜姬！",
+		"cover": "/bangumi/604826.webp",
+		"tint": "#a18989",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:33:12+08:00"
+	},
+	{
+		"id": 395714,
+		"name": "転生王女と天才令嬢の魔法革命",
+		"nameCn": "转生公主与天才千金的魔法革命",
+		"cover": "/bangumi/395714.webp",
+		"tint": "#9b9fa6",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:32:35+08:00"
+	},
+	{
+		"id": 524707,
+		"name": "わたしが恋人になれるわけないじゃん、ムリムリ！（※ムリじゃなかった!?）",
+		"nameCn": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
+		"cover": "/bangumi/524707.webp",
+		"tint": "#c5b2b6",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:31:41+08:00"
+	},
+	{
+		"id": 431767,
+		"name": "ガールズバンドクライ",
+		"nameCn": "少女乐队的呐喊",
+		"cover": "/bangumi/431767.webp",
+		"tint": "#735a5b",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:16:30+08:00"
+	},
+	{
+		"id": 12426,
+		"name": "映画けいおん！",
+		"nameCn": "轻音少女 剧场版",
+		"cover": "/bangumi/12426.webp",
+		"tint": "#6b6e70",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:10:24+08:00"
+	},
+	{
+		"id": 3774,
+		"name": "けいおん！！",
+		"nameCn": "轻音少女 第二季",
+		"cover": "/bangumi/3774.webp",
+		"tint": "#5a724c",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:10:17+08:00"
+	},
+	{
+		"id": 1424,
+		"name": "けいおん！",
+		"nameCn": "轻音少女",
+		"cover": "/bangumi/1424.webp",
+		"tint": "#428aa0",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:10:12+08:00"
+	},
+	{
+		"id": 328609,
+		"name": "ぼっち・ざ・ろっく！",
+		"nameCn": "孤独摇滚！",
+		"cover": "/bangumi/328609.webp",
+		"tint": "#a27e72",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:09:55+08:00"
+	},
+	{
+		"id": 583729,
+		"name": "BanG Dream! ゆめ∞みた",
+		"nameCn": "BanG Dream! YUME∞MITA",
+		"cover": "/bangumi/583729.webp",
+		"tint": "#ada48b",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:09:35+08:00"
+	},
+	{
+		"id": 454684,
+		"name": "BanG Dream! Ave Mujica",
+		"cover": "/bangumi/454684.webp",
+		"tint": "#824d8d",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:09:18+08:00"
+	},
+	{
+		"id": 428735,
+		"name": "BanG Dream! It's MyGO!!!!!",
+		"cover": "/bangumi/428735.webp",
+		"tint": "#5b5963",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:09:05+08:00"
+	},
+	{
+		"id": 473833,
+		"name": "劇場版 BanG Dream! It's MyGO!!!!! 後編 うたう、僕らになれるうた & FILM LIVE",
+		"nameCn": "剧场版 BanG Dream! It's MyGO!!!!! 后篇 歌唱着，由我们所作的歌 & FILM LIVE",
+		"cover": "/bangumi/473833.webp",
+		"tint": "#3d4858",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:08:56+08:00"
+	},
+	{
+		"id": 473832,
+		"name": "劇場版 BanG Dream! It's MyGO!!!!! 前編 春の陽だまり、迷い猫",
+		"nameCn": "剧场版 BanG Dream! It's MyGO!!!!! 前篇 春日向阳，迷途野猫",
+		"cover": "/bangumi/473832.webp",
+		"tint": "#4a8ba1",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:08:50+08:00"
+	},
+	{
+		"id": 385928,
+		"name": "BanG Dream! Morfonication",
+		"cover": "/bangumi/385928.webp",
+		"tint": "#829e94",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:07:58+08:00"
+	},
+	{
+		"id": 315490,
+		"name": "BanG Dream! Episode of Roselia Ⅱ : Song I am.",
+		"cover": "/bangumi/315490.webp",
+		"tint": "#565d5f",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:07:04+08:00"
+	},
+	{
+		"id": 305059,
+		"name": "BanG Dream! ぽっぴん'どりーむ！",
+		"nameCn": "剧场版 BanG Dream! Poppin'Dream！",
+		"cover": "/bangumi/305059.webp",
+		"tint": "#ae9d86",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:06:59+08:00"
+	},
+	{
+		"id": 305058,
+		"name": "BanG Dream! Episode of Roselia Ⅰ : 約束",
+		"nameCn": "BanG Dream! Episode of Roselia Ⅰ : 约定",
+		"cover": "/bangumi/305058.webp",
+		"tint": "#d3c5cf",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:06:47+08:00"
+	},
+	{
+		"id": 302228,
+		"name": "BanG Dream! FILM LIVE 2nd Stage",
+		"cover": "/bangumi/302228.webp",
+		"tint": "#52383f",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:06:41+08:00"
+	},
+	{
+		"id": 296295,
+		"name": "BanG Dream! ガルパ☆ピコ～大盛り～",
+		"nameCn": "BanG Dream! 少女乐团派对！☆PICO～大份～",
+		"cover": "/bangumi/296295.webp",
+		"tint": "#ccbeaa",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:06:33+08:00"
+	},
+	{
+		"id": 279219,
+		"name": "BanG Dream! FILM LIVE",
+		"cover": "/bangumi/279219.webp",
+		"tint": "#774851",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:06:20+08:00"
+	},
+	{
+		"id": 246431,
+		"name": "BanG Dream! ガルパ☆ピコ",
+		"nameCn": "BanG Dream! 少女乐团派对！☆PICO",
+		"cover": "/bangumi/246431.webp",
+		"tint": "#b2a4a7",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:06:15+08:00"
+	},
+	{
+		"id": 246430,
+		"name": "BanG Dream! 3rd Season",
+		"nameCn": "BanG Dream! 第三季",
+		"cover": "/bangumi/246430.webp",
+		"tint": "#7d5e67",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:06:09+08:00"
+	},
+	{
+		"id": 246429,
+		"name": "BanG Dream! 2nd Season",
+		"nameCn": "BanG Dream! 第二季",
+		"cover": "/bangumi/246429.webp",
+		"tint": "#cfa5b3",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:06:03+08:00"
+	},
+	{
+		"id": 186515,
+		"name": "BanG Dream!",
+		"cover": "/bangumi/186515.webp",
+		"tint": "#baa9b0",
+		"status": 2,
+		"score": 10,
+		"updatedAt": "2026-10-22T14:05:56+08:00"
+	}
+]
