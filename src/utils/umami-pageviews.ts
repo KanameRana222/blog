@@ -1,7 +1,5 @@
 const SHARE_CACHE_TTL = 24 * 60 * 60 * 1000;
-const METRICS_CACHE_TTL = 5 * 60 * 1000;
 const SHARE_CACHE_PREFIX = "umami-pageviews:share:";
-const METRICS_CACHE_PREFIX = "umami-pageviews:metrics:";
 
 export type UmamiMetricRow = {
 	x: string;
@@ -92,7 +90,9 @@ async function fetchShare(
 	const cached = readCache<UmamiShareResponse>(cacheKey, SHARE_CACHE_TTL);
 	if (cached) return cached;
 
-	const response = await fetch(`${apiBase}/api/share/${shareId}`);
+	const response = await fetch(`${apiBase}/api/share/${shareId}`, {
+		cache: "no-store",
+	});
 	if (!response.ok)
 		throw new Error(`Umami share request failed: ${response.status}`);
 	const share = (await response.json()) as UmamiShareResponse;
@@ -105,12 +105,6 @@ async function loadUmamiPageviewLookup({
 	shareId,
 }: UmamiPageviewOptions): Promise<Map<string, number>> {
 	const normalizedApiBase = apiBase.replace(/\/$/, "");
-	const metricsCacheKey = `${METRICS_CACHE_PREFIX}${shareId}`;
-	const cached = readCache<[string, number][]>(
-		metricsCacheKey,
-		METRICS_CACHE_TTL,
-	);
-	if (cached) return new Map(cached);
 
 	const share = await fetchShare(normalizedApiBase, shareId);
 	const websiteId = share.websiteId || share.entityId;
@@ -124,6 +118,8 @@ async function loadUmamiPageviewLookup({
 				"x-umami-share-context": "1",
 				"x-umami-share-token": share.token || shareId,
 			},
+			// 每次页面加载都重新取：浏览量是动态数据，缓存会让访客一直看到旧值
+			cache: "no-store",
 		},
 	);
 	if (!response.ok)
@@ -131,7 +127,6 @@ async function loadUmamiPageviewLookup({
 
 	const rows = (await response.json()) as UmamiMetricRow[];
 	const lookup = buildUmamiPageviewLookup(rows);
-	writeCache(metricsCacheKey, [...lookup.entries()]);
 	return lookup;
 }
 

@@ -64,7 +64,23 @@ const umamiPageviewPath = path || (id ? getPostUrlBySlug(id) : "");
 	} from "@/utils/umami-pageviews";
 	import { definePageIsland } from "@/utils/swup-lifecycle";
 
-	async function fillUmamiPageviews() {
+	/** 当前挂载代数：异步请求回来时代数变了，说明已经换页，不再写旧 DOM */
+	let activeGeneration = -1;
+	let refreshTimer: number | undefined;
+
+	function renderLookup(
+		nodes: NodeListOf<HTMLElement>,
+		lookup: Map<string, number>,
+	) {
+		nodes.forEach((node) => {
+			const value = node.querySelector<HTMLElement>("[data-umami-pageview-value]");
+			if (!value) return;
+			const path = normalizeUmamiPageviewPath(node.dataset.umamiPageviewPath || "");
+			value.textContent = (lookup.get(path) || 0).toLocaleString();
+		});
+	}
+
+	async function fillUmamiPageviews(generation: number) {
 		const nodes = document.querySelectorAll<HTMLElement>("[data-umami-pageview]");
 		if (nodes.length === 0) return;
 
@@ -72,16 +88,28 @@ const umamiPageviewPath = path || (id ? getPostUrlBySlug(id) : "");
 		const apiBase = first.dataset.umamiApiBase;
 		const shareId = first.dataset.umamiShareId;
 		if (!apiBase || !shareId) return;
+		const path = normalizeUmamiPageviewPath(first.dataset.umamiPageviewPath || "");
 
 		try {
 			const lookup = await getUmamiPageviewLookup({ apiBase, shareId });
-			nodes.forEach((node) => {
-				const value = node.querySelector<HTMLElement>("[data-umami-pageview-value]");
-				if (!value) return;
-				const path = normalizeUmamiPageviewPath(node.dataset.umamiPageviewPath || "");
-				value.textContent = (lookup.get(path) || 0).toLocaleString();
-			});
+			if (generation !== activeGeneration) return;
+			renderLookup(nodes, lookup);
+
+			// 当前页的 pageview 由 Umami 脚本异步上报，本次聚合结果通常还不含这一次访问；
+			// 计数为 0 时延迟补取一次，让访客首访或新文章不用刷新就能看到更新。
+			if ((lookup.get(path) || 0) === 0) {
+				refreshTimer = window.setTimeout(() => {
+					if (generation !== activeGeneration) return;
+					void getUmamiPageviewLookup({ apiBase, shareId })
+						.then((refreshed) => {
+							if (generation !== activeGeneration) return;
+							if ((refreshed.get(path) || 0) > 0) renderLookup(nodes, refreshed);
+						})
+						.catch(() => {});
+				}, 3000);
+			}
 		} catch {
+			if (generation !== activeGeneration) return;
 			nodes.forEach((node) => {
 				const value = node.querySelector<HTMLElement>("[data-umami-pageview-value]");
 				if (value) value.textContent = "—";
@@ -89,12 +117,21 @@ const umamiPageviewPath = path || (id ? getPostUrlBySlug(id) : "");
 		}
 	}
 
-	function run() {
-		void fillUmamiPageviews();
-	}
-
 	// 注意：astro:page-load 是 @swup/astro 挂在 swup 的 page:view 上桥接出来的，
 	// **首次加载不会触发**（直接打开页面没有 visit）。所以不能只挂它，
 	// 首次那一次由 definePageIsland 统一补上，一次导航也只会打一次 umami 请求
-	definePageIsland({ name: "visitor-count", mount: run });
+	definePageIsland({
+		name: "visitor-count",
+		mount(context) {
+			activeGeneration = context.generation;
+			void fillUmamiPageviews(context.generation);
+		},
+		unmount() {
+			activeGeneration = -1;
+			if (refreshTimer !== undefined) {
+				window.clearTimeout(refreshTimer);
+				refreshTimer = undefined;
+			}
+		},
+	});
 </script>
