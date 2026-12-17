@@ -193,7 +193,9 @@ export const siteConfig: SiteConfig = {
 		umamiAnalytics: {
 			websiteId: "208eb149-b2b1-4242-a1c8-2ed4676eac25",
 			shareId: "F7gFExlkxODmrZ0k",
-			scriptUrl: "https://stats.raana.cn/script.js",
+			scriptUrl: "https://cloud.umami.is/script.js",
+			// Umami Cloud 的脚本与统计 API 不在同一个域名；自建实例可留空，默认取 scriptUrl 的 origin
+			apiBase: "https://gateway-us.umami.is",
 			// 使用 Umami 的 PV 展示文章详情、列表与网格浏览量；启用时优先于评论系统统计
 			pageviews: {
 				enabled: true,

@@ -104,6 +104,7 @@ export type SiteConfig = {
 		googleAnalyticsId?: string; // Google Analytics ID
 		microsoftClarityId?: string; // Microsoft Clarity ID
 		umamiAnalytics?: {
+			apiBase?: string; // Umami 统计 API 的 origin；不填则取 scriptUrl 的 origin
 			websiteId?: string; // Umami Website ID
 			shareId?: string; // Umami 分享页 ID，用于客户端直接获取统计
 			scriptUrl?: string; // Umami JS地址，支持使用自建

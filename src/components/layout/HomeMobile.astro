@@ -59,9 +59,9 @@ const contactItems = homeConfig.links.map((link) => ({
 	href: link.url,
 }));
 const umamiConfig = siteConfig.analytics?.umamiAnalytics;
-const statsBaseUrl = umamiConfig?.scriptUrl
-	? new URL(umamiConfig.scriptUrl).origin
-	: "";
+const statsBaseUrl =
+	umamiConfig?.apiBase ||
+	(umamiConfig?.scriptUrl ? new URL(umamiConfig.scriptUrl).origin : "");
 const statsShareId = umamiConfig?.shareId ?? "";
 
 /** 统计弹窗的三段详情：模板走 i18n，这里只做占位符替换 */
